@@ -306,32 +306,70 @@ Success response:
 }
 ```
 
-## Example Request Flow
+## Testing With Postman
 
-### 1. Register
+This API was tested using Postman.
 
-```bash
-curl -X POST http://localhost:5000/api/auth/register \
-  -H "Content-Type: application/json" \
-  -d "{\"email\":\"test@example.com\",\"password\":\"password123\"}"
+Suggested flow in Postman:
+
+### 1. Register a user
+
+- Method: `POST`
+- URL: `http://localhost:5000/api/auth/register`
+- Body: `raw` -> `JSON`
+
+```json
+{
+  "email": "test@example.com",
+  "password": "password123"
+}
 ```
 
-### 2. Login
+### 2. Log in
 
-```bash
-curl -X POST http://localhost:5000/api/auth/login \
-  -H "Content-Type: application/json" \
-  -d "{\"email\":\"test@example.com\",\"password\":\"password123\"}"
+- Method: `POST`
+- URL: `http://localhost:5000/api/auth/login`
+- Body: `raw` -> `JSON`
+
+```json
+{
+  "email": "test@example.com",
+  "password": "password123"
+}
 ```
 
-### 3. Create a task
+Copy the returned JWT token from the response.
 
-```bash
-curl -X POST http://localhost:5000/api/tasks \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer <your_token>" \
-  -d "{\"title\":\"Finish README\",\"status\":\"pending\"}"
+### 3. Access protected routes
+
+For routes like `/api/auth/profile` and all `/api/tasks` endpoints:
+
+- Open the `Authorization` tab in Postman
+- Select `Bearer Token`
+- Paste the JWT token from login
+
+### 4. Create a task
+
+- Method: `POST`
+- URL: `http://localhost:5000/api/tasks`
+- Body: `raw` -> `JSON`
+
+```json
+{
+  "title": "Finish README",
+  "description": "Update docs with Postman testing steps",
+  "status": "pending"
+}
 ```
+
+### 5. Test other task endpoints
+
+You can use Postman to test:
+
+- `GET /api/tasks` to fetch all your tasks
+- `GET /api/tasks/:id` to fetch one task
+- `PATCH /api/tasks/:id` to update a task
+- `DELETE /api/tasks/:id` to remove a task
 
 ## Error Handling
 
